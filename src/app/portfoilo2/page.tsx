@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PortfolioSections } from "./page-content";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: { absolute: "Lumio — Creative Intelligence" },
   description:
     "Creative intelligence. A connected foundation for your brand and your creative work.",

@@ -1,17 +1,9 @@
 import Link from "next/link";
-export default function NotFound() {
-  return (
-    <main className="not-found" id="main-content">
-      <span className="eyebrow">A LITTLE OFF THE BEATEN PATH</span>
-      <h1>
-        This page
-        <br />
-        <em>got curious.</em>
-      </h1>
-      <p>Let’s get you back to something good.</p>
-      <Link className="button button-dark" href="/">
-        Back to the portfolio
-      </Link>
-    </main>
-  );
+export default function NotFound(){
+  return <main className="detail-page" id="main-content">
+    <p className="kicker">404</p><h1>That page isn’t here.</h1>
+    <p className="lead">Explore Veluee’s services or browse previous work.</p>
+    <Link href="/" className="action">Back to home</Link>{" "}
+    <Link href="/#work" className="action-secondary">See our work</Link>
+  </main>
 }

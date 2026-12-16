@@ -1,0 +1,227 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  align-items: start;
+  gap: clamp(2rem, 7vw, 7rem);
+}
+.intro {
+  padding-top: clamp(0rem, 2vw, 2rem);
+}
+.intro h2 {
+  max-width: 16ch;
+  margin-block: 1.5rem;
+  text-wrap: balance;
+}
+.intro h2 span,
+.links span {
+  color: var(--accent);
+}
+.intro p {
+  max-width: 43ch;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin-block: clamp(1.5rem, 4vw, 3.5rem) 1.5rem;
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  letter-spacing: -0.03em;
+}
+.links a {
+  display: inline-flex;
+  gap: 0.6rem;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid var(--border);
+}
+.links a:hover {
+  border-color: var(--accent);
+}
+.note,
+.feedback {
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.note a,
+.feedback a,
+.calendar a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.note a:hover,
+.feedback a:hover,
+.calendar a:hover {
+  color: var(--accent);
+}
+.panel {
+  color-scheme: dark;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  min-width: 0;
+}
+.modes {
+  display: grid;
+  grid-template-columns: 1.17fr 1fr;
+  padding: 0.25rem;
+  margin-bottom: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  background: var(--background);
+}
+.modes button {
+  border-radius: 0.625rem;
+  min-height: 46px;
+  padding: 0.6rem;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  transition:
+    background 180ms,
+    color 180ms;
+}
+.modes button:hover {
+  color: var(--foreground);
+}
+.modes button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--surface-raised);
+}
+.fields {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  align-items: start;
+  min-width: 0;
+  border: none;
+}
+.panel [hidden] {
+  display: none;
+}
+.fields label {
+  min-width: 0;
+  font-size: 0.87rem;
+  font-weight: 500;
+}
+.fields small {
+  color: var(--muted);
+  font-size: 0.77rem;
+  font-weight: 400;
+  margin-left: 0.25rem;
+}
+.fields :is(input, textarea, select) {
+  display: block;
+  font: inherit;
+  font-weight: 400;
+  font-size: 1rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.75rem 0.875rem;
+  margin-top: 0.42rem;
+  line-height: 1.4;
+  border: 1px solid color-mix(in srgb, var(--muted) 62%, transparent);
+  border-radius: 0.65rem;
+  color: var(--foreground);
+  background-color: var(--background);
+}
+.fields :is(input, textarea, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.fields select:invalid,
+.fields textarea::placeholder {
+  color: var(--muted);
+}
+.fields textarea {
+  resize: vertical;
+}
+.fields [aria-invalid="true"] {
+  border-color: #ffaaa4;
+}
+.error {
+  display: block;
+  color: #ffaaa4;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+}
+.full {
+  grid-column: 1 / -1;
+}
+.fields button {
+  width: 100%;
+  margin-top: 0.4rem;
+}
+.panel :disabled {
+  cursor: wait;
+}
+.feedback {
+  margin: 1rem auto 0;
+  text-align: center;
+}
+.calendar {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  text-align: center;
+  padding-block: 1rem;
+}
+.calendar p {
+  max-width: 38ch;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.calendar h3 {
+  font-size: 1.75rem;
+  letter-spacing: -0.04em;
+}
+.calendar a {
+  font-size: 0.875rem;
+}
+.calendar iframe {
+  width: 100%;
+  height: 42rem;
+  max-height: 78svh;
+  border: none;
+  border-radius: 1rem;
+  background: white;
+}
+@media (max-width: 70rem) {
+  .layout {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 2rem;
+  }
+}
+@media (max-width: 58rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+  .intro {
+    padding-top: 0;
+  }
+  .intro h2 {
+    max-width: 19ch;
+  }
+  .intro p {
+    max-width: 58ch;
+  }
+}
+@media (max-width: 36rem) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panel {
+    padding: 1rem;
+    border-radius: 1rem;
+  }
+  .modes button {
+    font-size: 0.8rem;
+  }
+}

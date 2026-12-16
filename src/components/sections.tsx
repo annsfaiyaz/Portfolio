@@ -1,56 +1,30 @@
-import { copy } from "@/data/copy";
-import type { ReactNode } from "react";
+import Link from "next/link";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { site } from "@/data/portfolio";
-import { Asterisk } from "./visuals";
-export function SectionHeading({
-  eyebrow,
-  title,
-  aside,
-}: {
-  eyebrow: string;
-  title: ReactNode;
-  aside?: ReactNode;
-}) {
-  return (
-    <div className="section-heading">
-      <div>
-        <span className="eyebrow">{eyebrow}</span>
-        <h2>{title}</h2>
-      </div>
-      {aside && <div className="heading-aside">{aside}</div>}
-    </div>
-  );
-}
+import { contact } from "@/config/contact";
+import { Wordmark } from "./wordmark";
+
 export function Footer() {
   return (
-    <footer className="site-footer">
-      <a href="/" className="wordmark">
-        {site.name.toLowerCase()}
-        <span>®</span>
-      </a>
-      <span>
-        © 2026 {site.name}. {copy.footer.credit}
-      </span>
-      <div>
-        {site.socials.map((s) => (
-          <a key={s.label} href={s.href} target="_blank" rel="noreferrer">
-            {s.label}
-          </a>
-        ))}
+    <footer className="site-footer night bleed">
+      <div className="frame">
+        <div className="footer-columns">
+          <div><Wordmark /><p>AI automation, financial platforms<br />and custom software.</p></div>
+          <div><h2>Explore</h2>{site.navigation.slice(0,3).map(link=><Link key={link.href} href={link.href}>{link.label}</Link>)}</div>
+          <div><h2>Practice</h2>{site.navigation.slice(3).map(link=><Link key={link.href} href={link.href}>{link.label}</Link>)}</div>
+          <div><h2>Get in touch</h2><a href={"mailto:"+site.email}>{site.email} <ArrowUpRight size={15} /></a>
+          <Link href="/#contact">Book a free consultation</Link>
+          {contact.linkedIn && <a href={contact.linkedIn}>LinkedIn <ArrowUpRight size={15}/></a>}</div>
+        </div>
+        <div className="footer-end">
+          <span>© {new Date().getFullYear()} {site.name}</span>
+          <Link href="/privacy/">Privacy & security</Link>
+          <a href="#top">Back to top <ArrowUp size={15}/></a>
+        </div>
       </div>
-      <a className="back-top" href="#top">
-        {copy.footer.back} <Asterisk />
-      </a>
     </footer>
   );
 }
-export function JsonLd({ data }: { data: Record<string, unknown> }) {
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
-      }}
-    />
-  );
+export function JsonLd({data}:{data:Record<string,unknown>}) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html:JSON.stringify(data).replace(/</g,"\\u003c") }}/>;
 }

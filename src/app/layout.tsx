@@ -1,61 +1,41 @@
 import type { Metadata } from "next";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import { site } from "@/data/portfolio";
 import { themeCSS } from "@/config/theme";
 import { Header } from "@/components/interactions";
+import { Footer } from "@/components/sections";
+import { ConversionEvents } from "@/components/conversion-events";
 import "./globals.css";
-import { RibbonDefinitions } from "@/components/ribbon-definitions";
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.domain),
-  title: {
-    default: "Veluee — Good design. A little more feeling.",
-    template: "%s — Veluee",
-  },
+  title: { default: site.title, template:"%s — Veluee" },
   description: site.description,
-  alternates: { canonical: "/" },
   openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: site.domain,
-    siteName: site.name,
-    title: "Veluee — Good design. A little more feeling.",
-    description: site.description,
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Veluee — independent designer and creative developer",
-      },
-    ],
+    type:"website", locale:"en_GB", siteName:site.name,
+    title:site.title, description:site.description,
+    images: [{ url:"/og-image.png", width:1200, height:630, alt:site.title }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Veluee — Good design. A little more feeling.",
-    description: site.description,
-    images: ["/og-image.png"],
-  },
+  twitter: { card:"summary_large_image", images:["/og-image.png"] },
   icons: { icon: "/icon.svg" },
-  robots: { index: true, follow: true },
 };
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+
+export default function RootLayout({children}:{children: React.ReactNode}) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={GeistSans.variable+" "+GeistMono.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <style dangerouslySetInnerHTML={{ __html: themeCSS }} />
+        <style dangerouslySetInnerHTML={{__html:themeCSS}} />
+        <script dangerouslySetInnerHTML={{__html:`try{const root=document.documentElement;root.dataset.theme=localStorage.getItem("veluee-theme")==="dark"?"dark":"light";if(localStorage.getItem("veluee-motion")==="off")root.dataset.motion="off"}catch{}`}} />
       </head>
       <body id="top">
-        <RibbonDefinitions />
-        <a className="skip-link" href="#main-content">
-          Skip to content
-        </a>
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <div className="page-shell">
           <Header />
           {children}
+          <Footer />
         </div>
+        <ConversionEvents />
       </body>
     </html>
   );

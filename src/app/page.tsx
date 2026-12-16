@@ -1,257 +1,94 @@
-import { copy } from "@/data/copy";
-import Image from "next/image";
-import {
-  site,
-  services,
-  experience,
-  testimonials,
-  sections,
-} from "@/data/portfolio";
-import { Asterisk } from "@/components/visuals";
-import { RibbonLoop } from "@/components/ribbon-loop";
-import {
-  WorkGallery,
-  Reveal,
-  Playground,
-  ContactForm,
-  CopyEmail,
-} from "@/components/interactions";
-import { SectionHeading, Footer, JsonLd } from "@/components/sections";
+import Link from "next/link";
+import {ArrowUpRight,ArrowRight,Clock3,FileCheck2,Workflow,Layers3,ShoppingCart,ChartNoAxesCombined,Plus,ShieldCheck,Braces,Database,BrainCircuit,Monitor,ClipboardCheck,UserRound,ScanEye,Goal,LockKeyhole,Route} from "lucide-react";
+import { site } from "@/data/portfolio";
+import { challenges, expertise, advantages, questions, steps } from "@/data/copy";
 import { Hero } from "@/components/hero";
-import { PortfolioSections } from "./portfoilo2/page-content";
-export default function Home() {
-  return (
-    <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: site.name,
-          url: site.domain,
-          description: site.description,
-        }}
-      />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: site.name,
-          url: site.domain,
-          jobTitle: site.title,
-          email: site.email,
-        }}
-      />
-      <main id="main-content">
-        <Hero />
-        <PortfolioSections embedded />
-        {sections.work && (
-          <section className="section work-section" id="work">
-            <SectionHeading
-              eyebrow={copy.work.eyebrow}
-              title={
-                <>
-                  {copy.work.heading} <em>{copy.work.accent}</em>
-                </>
-              }
-              aside={
-                <span className="round-note">
-                  {copy.work.note}
-                  <br />
-                  {copy.work.noteSecond}
-                </span>
-              }
-            />
-            <WorkGallery />
-            <p className="sample-note">{copy.work.disclosure}</p>
-          </section>
-        )}
-        <div className="belief-strip">
-          <span>{copy.beliefs[0]}</span>
-          <RibbonLoop variant="divider" />
-          <span>{copy.beliefs[1]}</span>
-          <RibbonLoop variant="divider" />
-          <span>{copy.beliefs[2]}</span>
-        </div>
-        {sections.about && (
-          <section className="section about-section" id="about">
-            <div className="about-photo">
-              <Image
-                src={site.portrait}
-                alt={copy.about.portraitAlt}
-                width={750}
-                height={900}
-                sizes="(max-width: 700px) 90vw, 38vw"
-              />
-              <span className="photo-sticker">
-                {copy.about.sticker}
-                <br />
-                <em>{copy.about.stickerAccent}</em>
-                <Asterisk />
-              </span>
-              <span className="photo-caption">{copy.about.caption}</span>
-            </div>
-            <Reveal className="about-copy">
-              <span className="eyebrow">{copy.about.eyebrow}</span>
-              <h2>
-                {copy.about.title}
-                <br />
-                {copy.about.titleSecond}
-                <br />
-                <em>
-                  {copy.about.accent}
-                  <br />
-                  {copy.about.accentSecond}
-                </em>
-              </h2>
-              <p>{site.about}</p>
-              <p className="muted">{site.philosophy}</p>
-              <div className="about-skills">
-                <span>{copy.about.skills[0]}</span>
-                <span>{copy.about.skills[1]}</span>
-                <span>{copy.about.skills[2]}</span>
-              </div>
-              <a className="text-link" href="#contact">
-                {copy.about.cta}
-              </a>
-            </Reveal>
-          </section>
-        )}
-        {sections.services && (
-          <section className="section services-section" id="services">
-            <SectionHeading
-              eyebrow={copy.services.eyebrow}
-              title={
-                <>
-                  {copy.services.heading}
-                  <br />
-                  {copy.services.headingSecond} <em>{copy.services.accent}</em>
-                </>
-              }
-              aside={
-                <p>
-                  {copy.services.aside}
-                  <br />
-                  {copy.services.asideSecond}
-                </p>
-              }
-            />
-            <div className="service-list">
-              {services.map((s) => (
-                <Reveal key={s.title} className="service-row">
-                  <h3>{s.title}</h3>
-                  <div>
-                    <p>{s.description}</p>
-                    <span>{s.items}</span>
-                  </div>
-                  <RibbonLoop variant="service" />
-                </Reveal>
-              ))}
-            </div>
-          </section>
-        )}
-        {sections.experience && (
-          <section className="section experience-section" id="experience">
-            <div>
-              <span className="eyebrow">{copy.experience.eyebrow}</span>
-              <h2>
-                {copy.experience.heading}
-                <br />
-                <em>{copy.experience.accent}</em>
-              </h2>
-              <p className="muted">
-                {copy.experience.aside}
-                <br />
-                {copy.experience.asideSecond}
-              </p>
-            </div>
-            <div className="experience-list">
-              {experience.map((e) => (
-                <div className="experience-row" key={e.role}>
-                  <span>{e.period}</span>
-                  <h3>{e.role}</h3>
-                  <p>{e.company}</p>
-                  <small>{e.detail}</small>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-        {sections.playground && (
-          <section className="section playground-section" id="playground">
-            <SectionHeading
-              eyebrow={copy.playground.eyebrow}
-              title={
-                <>
-                  {copy.playground.heading} <em>{copy.playground.accent}</em>
-                </>
-              }
-              aside={
-                <p>
-                  {copy.playground.aside}
-                  <br />
-                  {copy.playground.asideSecond}
-                </p>
-              }
-            />
-            <Playground />
-          </section>
-        )}
-        {sections.testimonials && (
-          <section className="section testimonials-section">
-            <span className="eyebrow">{copy.testimonials.eyebrow}</span>
-            <div className="quote-grid">
-              {testimonials.map((t) => (
-                <Reveal key={t.name}>
-                  <span className="quote-mark">“</span>
-                  <blockquote>{t.quote}</blockquote>
-                  <div className="quote-person">
-                    <span className="person-initial">
-                      {t.name
-                        .split(" ")
-                        .map((n) => n[0])
-                        .join("")}
-                    </span>
-                    <p>
-                      {t.name}
-                      <small>{t.role}</small>
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </section>
-        )}
-        {sections.contact && (
-          <section className="section contact-section" id="contact">
-            <div className="contact-top">
-              <span className="availability">
-                <i />
-                {site.availability}
-              </span>
-              <span className="eyebrow">{copy.contact.eyebrow}</span>
-            </div>
-            <div className="contact-title">
-              <h2>
-                {copy.contact.heading}
-                <br />
-                <em>{copy.contact.accent}</em>
-              </h2>
-              <RibbonLoop />
-            </div>
-            <div className="contact-bottom">
-              <div>
-                <p>{copy.contact.aside}</p>
-                <a className="email-link" href={`mailto:${site.email}`}>
-                  {site.email}
-                </a>
-                <CopyEmail />
-              </div>
-              <ContactForm />
-            </div>
-          </section>
-        )}
-      </main>
-      <Footer />
-    </>
-  );
+import { JsonLd } from "@/components/sections";
+import { RevealOnScroll } from "@/components/interactions";
+import { Services, Industries, CaseStudies } from "@/components/solution-browsers";
+import { Insights } from "@/components/insights";
+import { Consultation } from "@/components/consultation";
+import styles from "@/components/business.module.css";
+
+export const metadata={alternates:{canonical:"/"}};
+
+function Challenges(){
+  const icons=[Clock3,FileCheck2,Workflow,Layers3,ShoppingCart,ChartNoAxesCombined];
+  return <section id="challenges" className="band">
+    <p className="kicker">Business challenges</p><h2 className="section-title">Where growth gets stuck</h2>
+    <div className={styles.challenges}>
+      {challenges.map(([problem,outcome,slug],i)=>{
+        const Icon=icons[i];
+        return <Link key={slug} href={"/services/"+slug+"/"} className={styles.challenge}>
+          <Icon size={29} strokeWidth={1.6}/>
+          <h3>{problem}</h3><p>{outcome}</p><span>See how <ArrowRight size={17}/></span>
+        </Link>
+      })}
+    </div>
+  </section>
+}
+
+function Process(){
+  return <section className="band" id="approach">
+    <p className="kicker">Our approach</p><h2 className="section-title">How we work with you</h2>
+    <ol className={styles.steps} data-steps="">
+    {steps.map(([name,work,result],i)=><li key={name}>
+       <span aria-hidden="true">0{i+1}</span><h3>{name}</h3><p>{work}</p>
+       <details><summary>What you get <Plus size={15}/></summary><p>{result}</p></details>
+    </li>)}
+    </ol>
+    <div className={styles.security}><ShieldCheck size={23}/><p>Agree on access, retention and approval rules before any sensitive data enters the workflow.</p><Link className="back-link" href="/privacy/">Privacy & security <ArrowUpRight size={17}/></Link></div>
+  </section>
+}
+
+function Expertise(){
+  const icons=[BrainCircuit,Braces,Monitor,Database];
+  return <section id="technology" className={"night bleed "+styles.tech}>
+    <div className={"band "+styles.split}>
+      <div><p className="kicker">Technology</p><h2 className="section-title">The tools behind the work</h2>
+      <p className={styles.caption}>The right tools depend on your team, your existing systems and the risks you need to manage.</p></div>
+      <div>{expertise.map(([group,tools],i)=>{
+        const Icon=icons[i];
+        return <div className={styles.techRow} key={group}><Icon size={25} strokeWidth={1.5}/><div><h3>{group}</h3><p>{tools}</p></div></div>
+      })}</div>
+    </div>
+  </section>
+}
+
+function Why(){
+  const icons=[ClipboardCheck,UserRound,Goal,ScanEye,Route,LockKeyhole];
+  return <section id="why" className={"band "+styles.why}>
+    <p className="kicker">Why Veluee</p>
+    <h2 className="section-title">Why businesses choose us</h2>
+    <div className={styles.values}>{advantages.map(([label,detail],i)=>{
+      const Icon=icons[i];
+      return <div key={label}><Icon size={24} strokeWidth={1.6}/><h3>{label}</h3><p>{detail}</p></div>
+    })}</div>
+    <Link href="/about/" className="back-link">About the practice <ArrowUpRight size={17}/></Link>
+  </section>
+}
+function Questions(){
+  return <section className={"bleed "+styles.tint} id="faq">
+    <div className={"band "+styles.split}>
+      <div><p className="kicker">Before you start</p><h2 className="section-title">Common questions</h2></div>
+      <div className={styles.faq}>{questions.map(([question,answer])=><details key={question}><summary>{question}<Plus size={20}/></summary><p>{answer}</p></details>)}</div>
+    </div>
+  </section>
+}
+export default function Home(){
+  return <main id="main-content">
+    <JsonLd data={{"@context":"https://schema.org","@type":"Organization","@id":site.domain+"/#organization",name:site.name,url:site.domain,description:site.description,email:site.email,logo:site.domain+"/icon.svg"}}/>
+    <Hero/>
+    <Challenges/>
+    <Services/>
+    <Industries/>
+    <CaseStudies/>
+    <Process/>
+    <Expertise/>
+    <Why/>
+    <Insights/>
+    <Questions/>
+    <Consultation/>
+    <RevealOnScroll/>
+  </main>
 }
