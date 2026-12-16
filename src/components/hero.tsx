@@ -1,55 +1,67 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import { copy } from "@/data/copy";
 import { site } from "@/data/portfolio";
-import { theme } from "@/config/theme";
-import { AnimatedHeroRoles } from "./animated-hero-roles";
-import { Bubbles } from "./ui/bubbles";
+import { NeuralField } from "./neural-field";
+import styles from "./hero.module.css";
+
+function Arrow({ down = false }: { down?: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d={down ? "M12 4v16m-6-6 6 6 6-6" : "M5 12h14m-6-6 6 6-6 6"}
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 export function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const section = sectionRef.current;
-    const header = document.querySelector(".site-header");
-    if (!section || !header) return;
-    const resize = () =>
-      section.style.setProperty(
-        "--hero-header-space",
-        `${header.getBoundingClientRect().height}px`,
-      );
-    const observer = new ResizeObserver(resize);
-    observer.observe(header);
-    resize();
-    return () => observer.disconnect();
-  }, []);
   return (
     <section
-      ref={sectionRef}
-      className="hero-reference"
+      className={`hero-reference ${styles.hero}`}
       aria-labelledby="hero-title"
     >
-      <Bubbles
-        className="hero-bubbles min-h-[32rem]"
-        clearing={theme.bubbles.clearing}
-        lineWidth={theme.bubbles.lineWidth}
-        size={theme.bubbles.size}
-      />
-      <div className="hero-headline-area">
-        <AnimatedHeroRoles />
-      </div>
-      <div className="hero-reference-footer">
-        <div className="hero-role">
-          <p>{site.title}</p>
-          <p>{site.location}</p>
+      <div className={styles.inner}>
+        <div className={styles.composition}>
+          <div className={styles.editorial}>
+            <p className={styles.eyebrow}>
+              <span aria-hidden="true" />
+              {copy.hero.eyebrow}
+            </p>
+            <h1 id="hero-title" className={styles.title}>
+              <span>{copy.hero.heading}</span>{" "}
+              <span>{copy.hero.headingSecond}</span> <em>{copy.hero.accent}</em>
+            </h1>
+            <p className={styles.description}>{copy.hero.description}</p>
+            <div className={styles.actions}>
+              <a className={styles.primaryAction} href="#work">
+                {copy.hero.workCta}
+                <Arrow />
+              </a>
+              <a className={styles.secondaryAction} href="#contact">
+                {copy.hero.contactCta}
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <ul className={styles.expertise} aria-label="Areas of expertise">
+              {copy.hero.expertise.map((skill) => (
+                <li key={skill}>{skill}</li>
+              ))}
+            </ul>
+          </div>
+          <NeuralField />
         </div>
-        <div className="hero-scroll-area">
-          <span className="hero-interaction-hint">
-            {copy.hero.interactionHint}
-          </span>
-          <a className="hero-scroll" href="#work">
-            {copy.hero.scroll}
+        <div className={styles.footer}>
+          <p className={styles.availability}>
             <span aria-hidden="true" />
+            {site.availability}
+          </p>
+          <p className={styles.location}>{site.location}</p>
+          <a className={styles.scroll} href="#work">
+            {copy.hero.scroll}
+            <Arrow down />
           </a>
         </div>
       </div>

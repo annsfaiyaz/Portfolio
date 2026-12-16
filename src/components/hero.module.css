@@ -1,0 +1,489 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  width: calc(100% + 2 * var(--page-gutter));
+  margin-inline: calc(-1 * var(--page-gutter));
+  overflow: clip;
+}
+
+.inner {
+  max-width: 1440px;
+  min-height: calc(100svh - var(--site-header-height, var(--header-height)));
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.125vw, 2.8125rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.composition {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4.5rem);
+  flex: 1;
+  padding-block: clamp(2.5rem, 6svh, 5.5rem) clamp(2.5rem, 5svh, 4rem);
+}
+
+.editorial {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: clamp(1.75rem, 3vw, 2.75rem);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.13em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.eyebrow > span {
+  width: 1.3rem;
+  height: 1px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 5.85vw, 5.25rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.065em;
+}
+
+.title > span,
+.title > em {
+  display: block;
+}
+.title > em {
+  margin-top: 0.08em;
+  color: var(--accent);
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: 0.94em;
+  letter-spacing: -0.065em;
+}
+
+.description {
+  max-width: 26.5rem;
+  margin-top: 1.75rem;
+  color: var(--muted);
+  font-size: clamp(0.95rem, 1.15vw, 1.04rem);
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  margin-top: 2rem;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  min-height: 3.25rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.primaryAction {
+  padding: 0.85rem 1.25rem;
+  border: 1px solid var(--foreground);
+  background: var(--foreground);
+  color: var(--background);
+  border-radius: 0.25rem;
+  transition:
+    background var(--duration),
+    border-color var(--duration),
+    color var(--duration);
+}
+
+.primaryAction > svg,
+.scroll > svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.primaryAction > svg {
+  transition: transform var(--duration);
+}
+.primaryAction:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+.primaryAction:hover > svg {
+  transform: translateX(3px);
+}
+.secondaryAction {
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.secondaryAction > span {
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+.secondaryAction:hover {
+  border-color: var(--accent);
+}
+
+.expertise {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.1rem;
+  margin-top: 2.75rem;
+  list-style: none;
+  font-size: 0.66rem;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+.expertise > li {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+.expertise > li + li::before {
+  content: "/";
+  opacity: 0.45;
+}
+
+.neural {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  border-block: 1px solid var(--border);
+}
+
+.figureHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 1.1rem;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.62rem;
+  line-height: 1.4;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.figureIndex {
+  color: var(--accent);
+}
+.figureState {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.56rem;
+}
+.figureState > span {
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.neuralStage {
+  position: relative;
+  aspect-ratio: 1.12;
+  min-height: 300px;
+}
+
+.neuralStage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--foreground) 16%, transparent) 0.6px,
+    transparent 0.6px
+  );
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 72%);
+  pointer-events: none;
+}
+
+.neuralStage::after {
+  content: "";
+  position: absolute;
+  inset: 13%;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--accent) 7%, transparent),
+    transparent 68%
+  );
+  pointer-events: none;
+}
+
+.neuralCanvas,
+.neuralFallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.neuralCanvas {
+  opacity: 0;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.neuralFallback {
+  pointer-events: none;
+}
+.neuralStage[data-ready="true"] .neuralCanvas {
+  opacity: 1;
+}
+.neuralStage[data-ready="true"] .neuralFallback {
+  visibility: hidden;
+}
+
+.axisTop,
+.axisSide {
+  position: absolute;
+  color: var(--muted);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.5rem;
+  opacity: 0.7;
+  pointer-events: none;
+}
+.axisTop {
+  top: 3%;
+  left: 50%;
+}
+.axisSide {
+  right: 1%;
+  top: 50%;
+}
+
+.stageNote {
+  position: absolute;
+  bottom: 0.7rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--muted);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.58rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.figureControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-block: 1rem;
+}
+.modeControls {
+  display: flex;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+}
+.modeControls > button {
+  min-height: 2rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.15rem;
+  font-size: 0.65rem;
+  color: var(--muted);
+  transition:
+    background var(--duration),
+    color var(--duration);
+}
+.modeControls > button[aria-pressed="true"] {
+  background: var(--foreground);
+  color: var(--background);
+}
+.modeControls > button:hover:not([aria-pressed="true"]) {
+  background: var(--surface);
+  color: var(--foreground);
+}
+.signalButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-size: 0.68rem;
+}
+.signalButton > svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--accent);
+}
+.signalButton:hover {
+  color: var(--accent);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.67rem;
+}
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.availability > span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 9%, transparent);
+}
+.location {
+  margin-left: auto;
+}
+.scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: 2rem;
+  color: var(--foreground);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.scroll > svg {
+  color: var(--accent);
+}
+.scroll:hover {
+  color: var(--accent);
+}
+
+@media (min-width: 1600px) {
+  .composition {
+    padding-block: 4rem;
+  }
+}
+
+@media (max-width: 1000px) {
+  .composition {
+    gap: 2rem;
+    grid-template-columns: 1.05fr 1fr;
+  }
+  .title {
+    font-size: clamp(2.9rem, 5.7vw, 3.6rem);
+  }
+  .eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.07em;
+  }
+  .actions {
+    gap: 1rem;
+  }
+  .primaryAction,
+  .secondaryAction {
+    font-size: 0.72rem;
+    gap: 1rem;
+  }
+  .expertise {
+    font-size: 0.59rem;
+    gap: 0.6rem;
+  }
+  .expertise > li {
+    gap: 0.6rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .composition {
+    grid-template-columns: 1fr;
+    padding-top: 2.25rem;
+    gap: 3.25rem;
+  }
+  .editorial {
+    max-width: 37rem;
+  }
+  .eyebrow {
+    font-size: 0.64rem;
+    margin-bottom: 1.75rem;
+  }
+  .title {
+    font-size: clamp(2.85rem, 10vw, 4.8rem);
+  }
+  .description {
+    max-width: 29rem;
+    font-size: 0.95rem;
+    margin-top: 1.5rem;
+  }
+  .actions {
+    gap: 1.5rem;
+  }
+  .primaryAction,
+  .secondaryAction {
+    font-size: 0.78rem;
+  }
+  .expertise {
+    margin-top: 2rem;
+    font-size: 0.63rem;
+    gap: 0.8rem;
+  }
+  .expertise > li {
+    gap: 0.8rem;
+  }
+  .neural {
+    width: 100%;
+    max-width: 35rem;
+    justify-self: center;
+  }
+  .neuralStage {
+    aspect-ratio: 1.2;
+    min-height: 280px;
+  }
+  .footer {
+    flex-wrap: wrap;
+    padding-block: 1.25rem;
+    gap: 1rem;
+    font-size: 0.62rem;
+  }
+  .location {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    font-size: 0.6rem;
+  }
+  .scroll {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 360px) {
+  .title {
+    font-size: 2.65rem;
+  }
+  .eyebrow {
+    font-size: 0.58rem;
+  }
+  .expertise {
+    max-width: 17rem;
+  }
+  .figureHeader {
+    gap: 0.5rem;
+    font-size: 0.54rem;
+  }
+  .figureState {
+    font-size: 0.5rem;
+  }
+}

@@ -2,9 +2,9 @@ export const site = {
   name: "Veluee",
   domain: "https://veluee.com",
   email: "hello@veluee.com",
-  title: "Independent designer & creative developer",
+  title: "AI engineer & creative developer",
   description:
-    "Independent designer crafting thoughtful digital experiences, distinctive brands, and websites with a little more feeling.",
+    "AI engineer and creative developer building intelligent systems and thoughtful digital experiences at the intersection of engineering and design.",
   availability: "Available for select projects",
   location: "Based on Earth. Working everywhere.",
   intro:

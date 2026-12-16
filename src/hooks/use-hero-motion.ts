@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type RefObject } from "react";
 
-// One playback policy for the role display: pause when hidden, offscreen,
+// Shared hero playback policy: pause when hidden, offscreen,
 // explicitly disabled, or when the visitor prefers reduced motion.
 export function useHeroMotion(target: RefObject<HTMLElement | null>) {
   const [playing, setPlaying] = useState(false);

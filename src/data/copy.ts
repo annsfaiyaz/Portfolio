@@ -1,43 +1,30 @@
 // Editorial copy and interface labels. Newlines create intentional line breaks.
 export const copy = {
   hero: {
-    eyebrow: "INDEPENDENT DESIGNER & CREATIVE DEVELOPER",
-    line1: "DESIGN",
-    line2: "ENGINEER",
-    roles: [
-      {
-        id: "software",
-        label: "Principal Software Engineer",
-        lines: ["PRINCIPAL", "SOFTWARE ENGINEER"],
-        layout: "wide",
-      },
-      {
-        id: "graphic",
-        label: "Graphic Designer",
-        lines: ["GRAPHIC", "DESIGNER"],
-        layout: "standard",
-      },
-      {
-        id: "product",
-        label: "Product Designer",
-        lines: ["PRODUCT", "DESIGNER"],
-        layout: "standard",
-      },
-      { id: "saas", label: "SaaS", lines: ["SaaS"], layout: "single" },
-      {
-        id: "ai",
-        label: "AI Engineer",
-        lines: ["AI", "ENGINEER"],
-        layout: "standard",
-      },
-    ],
-    accessibleTitle: "independent designer and creative developer",
+    eyebrow: "AI ENGINEER & CREATIVE DEVELOPER",
+    heading: "Engineering",
+    headingSecond: "intelligence.",
+    accent: "With intention.",
+    description:
+      "I turn complex problems into intelligent systems and considered digital experiences. AI engineering, with a designer’s eye for detail.",
+    workCta: "Explore selected work",
+    contactCta: "Let’s talk",
+    expertise: ["AI systems", "Product engineering", "Creative technology"],
     scroll: "Scroll to work",
-    interactionHint: "Move to drift. Click to pop.",
     motion: "Motion",
-    motionLabel: "Animate the hero text and bubbles",
+    motionLabel: "Animate the neural graphic",
     reducedMotionHint:
       "Motion is paused to respect your reduced-motion preference.",
+    neural: {
+      title: "Interactive neural study",
+      live: "In motion",
+      still: "Still frame",
+      note: "Move to explore · Send a signal to connect",
+      structure: "Structure",
+      signal: "Signal",
+      send: "Send signal",
+      sent: "Signal sent through the network. Total signals:",
+    },
   },
   work: {
     eyebrow: "SELECTED WORK, 2025—2026",
