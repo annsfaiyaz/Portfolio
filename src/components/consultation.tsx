@@ -100,6 +100,27 @@ export function Consultation() {
   const calendar = call && Boolean(contact.bookingUrl);
   const pending = status === "pending";
 
+  useEffect(() => {
+    if (call || pending) return;
+    function openConsultation(event: MouseEvent) {
+      if (
+        !(event.target instanceof Element) ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      if (!event.target.closest('a[href="#contact"], a[href="/#contact"]'))
+        return;
+      setMode("consultation");
+      setErrors({});
+      setStatus("idle");
+    }
+    document.addEventListener("click", openConsultation, true);
+    return () => document.removeEventListener("click", openConsultation, true);
+  }, [call, pending]);
+
   function start() {
     if (started.current !== mode) {
       started.current = mode;

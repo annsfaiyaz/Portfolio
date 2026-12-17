@@ -1,82 +1,61 @@
-# Veluee — a portfolio with feeling
+# Veluee
 
-A complete Next.js App Router portfolio built with TypeScript, Tailwind CSS 4, Framer Motion, and a centralized design system. The visual identity pairs warm paper, vermilion, oversized grotesk type, and editorial serif accents. Custom SVG and CSS project mockups remain crisp at every size.
+Veluee is an engineer-led practice offering AI automation, financial systems and custom software. The portfolio is a static Next.js App Router site built with TypeScript, Geist, Lucide, Tailwind and CSS modules.
 
 ## Local development
 
-```sh
-npm install
-npm run dev
-```
+Use Node 24 to run both the application and the optional artwork generators. Install the locked dependencies with `npm ci --legacy-peer-deps`. The lock includes ESLint 10 alongside an ESLint plugin with an older peer range.
 
-Open the URL printed by Next.js. Use `npm run build` for the production build. This project uses `output: "export"`; deploy the generated `out/` directory on any static host. `next start` does not serve static exports. The Sites manifest in `.openai/hosting.json` points at `out`.
+- `npm run dev` starts the local Next.js server.
+- `npm run lint` checks the source.
+- `npm run typecheck` checks TypeScript.
+- `npm run build` generates the complete static site in `out/`. Serve that directory with a static web server that supports directory indexes. The hosting manifest points at this directory.
 
-The shared header sticks to the top, hides when scrolling down, and returns when scrolling up. It stays visible near the top of the page and for keyboard navigation. `src/hooks/use-scroll-header.ts` handles direction thresholds, passive scroll events, and cleanup; its measured height sets the anchor-scroll offset. Reduced-motion preferences disable the slide transition.
+## Content and navigation
 
-## Editing the portfolio
+The homepage in `src/app/page.tsx` links business challenges to services, industries and related work. The approach, technical background, articles and FAQ lead to the consultation form. The header returns when scrolling upward. A compact consultation link appears between the hero and contact section.
 
-Homepage headings, captions, and shared interface labels live in `src/data/copy.ts`.
+| File                       | Edit here                                                            |
+| -------------------------- | -------------------------------------------------------------------- |
+| `src/data/portfolio.ts`    | Practice name, domain, public email, navigation and site description |
+| `src/data/copy.ts`         | Homepage content, evidence bar, approach, tools and FAQ              |
+| `src/data/solutions.ts`    | Nine services, five industries and four anonymised engagements       |
+| `src/data/insights.ts`     | Articles, related service and case links, and readiness questions    |
+| `src/config/theme.ts`      | Light and dark palettes, typography and spacing                      |
+| `src/config/contact.ts`    | Optional public contact settings and URL validation                  |
+| `src/app/about/page.tsx`   | Engineering background and selected milestones                       |
+| `src/app/privacy/page.tsx` | Data handling, project safeguards and contact options                |
 
-| File                              | Purpose                                                                                                                                          |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `src/data/portfolio.ts`           | Identity, contact details, navigation, social URLs, project content, services, experience, testimonials, playground labels, and section switches |
-| `src/config/theme.ts`             | Light/dark color palettes, fonts, container widths, section spacing, corner radii, transitions, and Framer Motion settings                       |
-| `src/app/globals.css`             | Central spacing/type scales, artwork palettes, component styles, and intrinsic layout rules                                                      |
-| `src/components/visuals.tsx`      | Original SVG flower and the four art-directed project mockups                                                                                    |
-| `src/components/interactions.tsx` | Gallery filters, saved theme preference, scroll reveals, interactive experiments, email copying, and contact form                                |
-| `src/components/sections.tsx`     | Shared section headings, footer, structured data                                                                                                 |
-| `src/app/work/[slug]/page.tsx`    | Shared project case-study template and project metadata                                                                                          |
+Each service, industry, case study and article has its own generated URL. Use stable slugs and update related links together. The sitemap is built from the content arrays. The earlier design study is still available separately at `/portfolio2/` and `/portfoilo2/`. Both aliases are excluded from the sitemap and marked noindex.
 
-The projects, portrait, experience, social profile destinations, and testimonials are **sample content**. Replace them with your own before a public launch. Social URLs currently lead to each platform’s home page. Testimonials and concepts are visibly identified as illustrative on the site.
+## Evidence and publication
 
-### Projects
+The supplied strategy is the source for the 12+ years of experience and the 25-engineer initiative. The other counts refer to the five named sectors in the proof line and four featured engagements. Confirm the biography, public address and permission to publish anonymised work before launch. The practice is presented as led by one engineer. Service descriptions are offers. Startup services describe possibilities rather than a customer history.
 
-Edit or add entries in `projects`. Each entry needs a unique URL-safe `slug`, title, subtitle, category, tags, year, visual variant, description, challenge, approach, outcome, and deliverables. Build again after adding a project: `generateStaticParams` creates a page for every entry. The gallery and “next project” links update automatically. Categories match the `filters` list.
+No client names, quotes, certification claims or disputed payment volumes and traffic figures have been added. Confirm all performance numbers and their attribution before adding them. If a client does not permit a case study, remove its identifying details and adjust related links or use an approved general pattern.
 
-The four mockups are reusable SVG/CSS artwork, not functioning applications inside the portfolio. Replace `ProjectVisual` with your actual screenshots when ready. Add local assets under `public/images/` and reference them as `/images/your-image.webp` with descriptive alt text and explicit dimensions. For local assets, generate appropriately sized WebP/AVIF files before deployment; the static host has no Next.js image server. Remote sample photos use Unsplash’s image transformation service via `src/lib/image-loader.ts`, including responsive widths, automatic format selection, and lazy loading. Keep the photo URLs in the relevant content entry when replacing them.
+## Contact and measurement
 
-### Free shadcn/ui components
+Without configuration, enquiries and newsletter requests open a draft for the visitor to review and send to `site.email`. The requested consultation time is in the visitor’s local time zone. A time is confirmed by email. Checklists can be downloaded directly as text, including the visitor’s selections. No personal data is required to use the checklist.
 
-The project includes the free, MIT-licensed shadcn/ui Button, Switch, Input, Textarea, and Badge components in `src/components/ui/`, plus `components.json` and `cn` in `src/lib/utils.ts`. Source was obtained from the official `new-york` registry; its license is preserved in `src/components/ui/LICENSE.md`. The Motion control uses Switch, the contact form uses Button/Input/Textarea, and project tags use Badge. Tailwind semantic colors are mapped to the existing design tokens in `globals.css`, and dark variants follow `data-theme`. No shadcn.io Pro plan or paid components are used. Future free components can be added with `npx shadcn@latest add <component>`; review any generated global styles before adopting them.
+Set any of the following public values in `.env.local` or the build environment and restart or rebuild. These values are bundled into the site. Keep secrets on the server.
 
-### AI engineering hero
+| Optional setting               | Purpose                                                                                    |
+| ------------------------------ | ------------------------------------------------------------------------------------------ |
+| `NEXT_PUBLIC_BOOKING_URL`      | HTTPS URL for a calendar that allows embedding. It loads on request and has a direct link. |
+| `NEXT_PUBLIC_CONTACT_ENDPOINT` | HTTPS JSON endpoint for real message delivery. It must support CORS for the site origin.   |
+| `NEXT_PUBLIC_LINKEDIN_URL`     | Public LinkedIn personal or company profile URL                                            |
+| `NEXT_PUBLIC_RESPONSE_TIME`    | An agreed duration such as “two working days”, shown after “Expect a reply within”         |
 
-Edit the identity, headline, description, expertise, and graphic labels in `copy.hero` within `src/data/copy.ts`. The stable HTML heading pairs sans-serif type with an editorial serif accent. The hero has a 1440px maximum frame, including 45px side gutters at that size, and stacks into one column below 760px. Its styles are scoped in `src/components/hero.module.css`.
+The form sends a JSON POST with mode, name, email, company, timeline, goal, message, preferredTime, timeZone and source. Only a 2xx response containing `{"ok":true}` confirms receipt. Validate fields and handle delivery and abuse controls in the receiving service. Newsletter requests are separate email opt-ins. No mailing-list service is connected.
 
-`src/components/neural-field.tsx` renders an original Canvas 2D neural study with a deterministic SVG fallback. Moving the pointer tilts the network and highlights nearby connections. Clicking a node or using the keyboard-accessible **Send signal** button sends a wave through actual graph connections. **Structure** and **Signal** switch the display. This is an interactive illustration, not an AI inference dashboard. Geometry and graph traversal live in `src/lib/neural-topology.ts`; node count, connections, signal period, and pixel-ratio cap are centralized in `theme.neural`.
+`src/components/conversion-events.tsx` queues events on the page’s local `window.dataLayer`. It sends no analytics requests on its own. Events cover consultation clicks, viewing the case studies, form starts, prepared drafts, confirmed submissions, opening the calendar and confirmed bookings. A calendar confirmation requires a matching iframe window and origin plus a provider event, either `calendly.event_scheduled` from Calendly or `veluee.booking_confirmed` from the configured embed. No names, email addresses or message text go into the event queue. Review the privacy page if adding an analytics provider.
 
-The navbar Motion switch pauses rotation and propagation. Animation also pauses offscreen, in background tabs, and for reduced-motion preferences. Controls can still change the static study when motion is paused. Both themes use the shared foreground and accent colors, including when changing themes while paused. No graphics library, paid component, or external font is needed.
+## Artwork
 
-### Branding and themes
+The hero uses a pre-rendered network with SVG signals projected from the same geometry. The server supplies the exact path coordinates for hydration. Animation pauses offscreen, in hidden tabs and for reduced-motion preferences. The Motion control and site theme use local storage when available.
 
-The navbar, principles strip, service rows, and contact section share the original vector ribbon through `src/components/ribbon-loop.tsx`. Choose its `nav`, `divider`, `service`, or `contact` variant to match the placement. Geometry is defined once in `src/components/ribbon-definitions.tsx` and mounted in the root layout, keeping repeated icons lightweight. Its color follows the accent token; highlight, shadow, placement widths, resting angle, hover angle, lift, and duration are editable in `theme.tokens` using the `ribbon-` keys. Pointer hover and navbar/contact keyboard focus add a gentle tilt and lift. Reduced-motion preferences disable this movement.
+- `node scripts/render-network.mjs` regenerates the static neural artwork from `src/lib/neural-topology.ts`.
+- `node scripts/render-brand.mjs` generates the social card and favicon from the network, `public/og-source.svg` and `public/icon.svg`.
 
-Change `theme.light` / `theme.dark` for semantic colors. `theme.tokens` controls font stacks, maximum content width, outer padding, section spacing, radii, transitions, and easing. These values are converted to CSS custom properties once in the root layout. Change the shared scales and artwork colors in the `:root` block of `globals.css` for finer control. The dark theme is saved in the visitor’s local storage. Local system font stacks avoid font downloads and rendering shifts.
-
-Responsive layout uses `clamp`, `min`, Grid, wrapping Flexbox, and component container queries. The hero has scoped viewport breakpoints for its editorial composition. Reduced-motion preferences are respected throughout.
-
-### Sections and navigation
-
-Set a field in `sections` to `false` to hide its section. Keep `site.navigation` aligned with enabled sections. The homepage is assembled from reusable components; editorial heading copy is in `src/data/copy.ts`, while portfolio records are in `src/data/portfolio.ts`. Keep those compositions short when changing headings so that fluid type retains its intended rhythm.
-
-### Contact
-
-Set `site.email` to your working address. The accessible contact form validates name, email, and message, then opens the visitor’s email client with an encoded draft. **It does not send or store messages.** The visitor reviews and sends the draft from their email app. The site clearly explains this behavior. Connect a form service or server endpoint if you need delivery without an installed email client; keep success states tied to confirmed delivery.
-
-### SEO and domain
-
-`site.domain` is `https://veluee.com`. The root layout defines title templates, description, canonical URL, Open Graph, Twitter cards, and the icon. Each project supplies unique metadata and CreativeWork JSON-LD. The home page includes Person and WebSite JSON-LD. `sitemap.ts` and `robots.ts` generate production URLs from the same content.
-
-Edit `public/og-source.svg` and regenerate the social card with:
-
-```sh
-node -e "require('sharp')('public/og-source.svg').png().toFile('public/og-image.png')"
-```
-
-The production domain in SEO metadata does not connect DNS. Attach `veluee.com` to your chosen hosting provider and set its returned DNS records before the public launch. The initial Sites deployment is an owner-private preview on a `chatgpt.site` address. Public access and custom-domain DNS are separate hosting settings.
-
-## Accessibility and verification
-
-Semantic landmarks and headings, a skip link, visible keyboard focus, associated form labels, project-filter pressed states, sufficient touch targets, and reduced-motion support are included. Project content remains readable without animations. Images reserve space to avoid layout shifts. Verify the real replacement content on narrow screens, with a keyboard, and in both themes before launch.
-
-The production build performs TypeScript checks and prerenders the home page, four case studies, sitemap, robots, and 404 page. Run `npm run typecheck` for an independent TypeScript pass. Browser checks cover the gallery filter, case-study navigation, theme toggle, playground controls, form expansion, and mobile layout. Actual email delivery requires sending the draft from a configured email client.
+Generated assets are included in the repository, so these commands are unnecessary for ordinary builds.

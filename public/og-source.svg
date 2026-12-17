@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#f8f7f4"/><text x="70" y="85" font-family="Arial,sans-serif" font-weight="700" font-size="46" letter-spacing="-4" fill="#252522">veluee<tspan font-size="15" dy="-22" dx="8">®</tspan></text><path d="M70 119h1060" stroke="#deded6"/><text x="70" y="190" font-family="Arial,sans-serif" font-size="13" letter-spacing="2" fill="#696963">INDEPENDENT DESIGNER &amp; CREATIVE DEVELOPER</text><text x="65" y="300" font-family="Arial,sans-serif" font-size="100" letter-spacing="-7" fill="#252522">Good design.</text><text x="65" y="402" font-family="Arial,sans-serif" font-size="100" letter-spacing="-7" fill="#252522">A little more</text><text x="65" y="510" font-family="Georgia,serif" font-style="italic" font-size="120" letter-spacing="-8" fill="#ed4c2d">feeling.</text><g transform="translate(930 330)" fill="#ed4c2d"><ellipse cy="-85" rx="48" ry="100"/><ellipse cy="-85" rx="48" ry="100" transform="rotate(45)"/><ellipse cy="-85" rx="48" ry="100" transform="rotate(90)"/><ellipse cy="-85" rx="48" ry="100" transform="rotate(135)"/><ellipse cy="-85" rx="48" ry="100" transform="rotate(180)"/><ellipse cy="-85" rx="48" ry="100" transform="rotate(225)"/><ellipse cy="-85" rx="48" ry="100" transform="rotate(270)"/><ellipse cy="-85" rx="48" ry="100" transform="rotate(315)"/><circle r="55" fill="#f87747"/></g><path d="M70 560h1060" stroke="#deded6"/><text x="70" y="596" font-family="Arial,sans-serif" font-size="15" fill="#696963">Thoughtful by design. Human by nature.</text><text x="1030" y="596" font-family="Arial,sans-serif" font-size="15" fill="#252522">veluee.com</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs><radialGradient id="night" cx="76%" cy="46%" r="57%"><stop stop-color="#0b2c42"/><stop offset="1" stop-color="#07121f"/></radialGradient></defs>
+  <rect width="1200" height="630" fill="url(#night)"/>
+  <g transform="translate(60 53)" fill="#66efca">
+    <path d="M1 3h10.5L22 25l-4 8.5H15Z" opacity=".6"/>
+    <path d="M15 3h10.5L30 12l-5.3 11.2Z" opacity=".83"/>
+    <path d="M30.5 3H41L26.6 33.5H16Z"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#f4f9fe">
+    <text x="110" y="85" font-size="42" font-weight="bold" letter-spacing="-2">veluee</text>
+    <text x="62" y="206" font-size="16" letter-spacing="2.3" fill="#66efca">AI, FINTECH &amp; AUTOMATION</text>
+    <g font-size="67" letter-spacing="-3">
+      <text x="59" y="297">AI and software</text>
+      <text x="59" y="374">that makes your</text>
+      <text x="59" y="451">business <tspan font-family="Georgia,serif" font-style="italic" fill="#66efca">run smarter.</tspan></text>
+    </g>
+    <text x="63" y="564" font-size="21" fill="#b4c5d5">veluee.com</text>
+  </g>
+</svg>

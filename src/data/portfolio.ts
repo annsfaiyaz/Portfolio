@@ -4,7 +4,8 @@ export const site = {
   domain: "https://veluee.com",
   email: "hello@veluee.com",
   title: "Veluee — AI automation, FinTech and custom software",
-  description: "Engineer-led AI automation, financial platforms and custom software for teams that need reliable operations and a clear audit trail.",
+  description:
+    "Engineer-led AI automation, financial platforms and custom software for teams that need reliable operations and a clear audit trail.",
   navigation: [
     { label: "Services", href: "/#services" },
     { label: "Industries", href: "/#industries" },

@@ -1,6 +1,6 @@
 # Selected reference sections
 
-These reference sections appear on the main landing page at **/** and are also available at **/portfolio2/** and the originally requested **/portfoilo2/** spelling. The homepage includes them immediately below its existing hero and keeps its other sections.
+These reference sections are available at **/portfolio2/** and the original **/portfoilo2/** spelling. The two design demos are kept separate from Veluee’s consulting homepage and omitted from its sitemap.
 
 Only the selected reference sections remain, in this order:
 
@@ -12,7 +12,7 @@ The “Bring every team into focus” hero and photograph, logo strip, Studio ge
 
 The page retains its reference copy and local WebP artwork. Text, controls, tabs, dialogs, and feature selection are real HTML/React. These are demonstration interactions: auto-sync is a local state, file and card buttons open sample previews, and no AI or external cloud service is contacted.
 
-The shared composition lives in `page-content.tsx`. The standalone routes use a main landmark and the collage title as their h1. The homepage's embedded version uses a div and an h2 collage title, avoiding a nested main landmark or extra h1. Standalone header/background rules exclude the embedded version, so the original homepage navigation and theme continue working.
+The composition lives in `page-content.tsx`. Both routes use a main landmark and the collage title as their h1. The standalone version hides the consulting header and footer.
 
 The added sections follow the existing site theme. Backgrounds, text, borders, raised cards, dialogs, feature panels, and tabs use the shared theme variables, including `surfaceRaised` from `src/config/theme.ts`. The navbar's existing light/dark toggle applies to both the original and added content. Photographs and artwork keep their original colors.
 

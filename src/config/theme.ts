@@ -25,7 +25,7 @@ export const theme = {
     "font-editorial": "Georgia, 'Times New Roman', serif",
     "font-label": "var(--font-geist-mono), Consolas, monospace",
     container: "1350px",
-    "page-gutter": "clamp(1.25rem, 5vw, 4.5rem)",
+    "page-gutter": "clamp(1.25rem, 3.125vw, 2.8125rem)",
     "section-space": "clamp(4.25rem, 7.2vw, 7rem)",
     radius: "1.125rem",
     "card-radius": "1.25rem",
@@ -34,7 +34,22 @@ export const theme = {
     "header-height": "clamp(4.5rem, 6.3vw, 5.75rem)",
   },
 };
-function vars(values: Record<string,string>) {
-  return Object.entries(values).map(([key,value])=>"--"+key.replace(/[A-Z]/g, m=>"-"+m.toLowerCase())+":"+value).join(";");
+function vars(values: Record<string, string>) {
+  return Object.entries(values)
+    .map(
+      ([key, value]) =>
+        "--" +
+        key.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase()) +
+        ":" +
+        value,
+    )
+    .join(";");
 }
-export const themeCSS = ":root{"+vars(theme.tokens)+";"+vars(theme.light)+'}[data-theme="dark"],.night{'+vars(theme.dark)+"}";
+export const themeCSS =
+  ":root{" +
+  vars(theme.tokens) +
+  ";" +
+  vars(theme.light) +
+  '}[data-theme="dark"],.night{' +
+  vars(theme.dark) +
+  "}";
