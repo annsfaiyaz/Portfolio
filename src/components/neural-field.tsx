@@ -99,13 +99,13 @@ export function NeuralField({ tracks }: { tracks: string[] }) {
         </div>
       </div>
       <div className={styles.controls}>
-        <button
-          type="button"
-          aria-pressed={playing ? undefined : highlighted}
-          onClick={send}
-        >
+        <button type="button" onClick={send}>
           <Activity size={16} />
-          {playing ? "Send signal" : "Highlight paths"}
+          {playing
+            ? "Send signal"
+            : highlighted
+              ? "Clear highlight"
+              : "Highlight paths"}
         </button>
         <MotionToggle />
       </div>
